@@ -133,6 +133,11 @@
 
 ---
 
+### `design-system/`（UI 设计体系）
+| 文件 | 作用 |
+|---|---|
+| [`ui-design-system.md`](./design-system/ui-design-system.md) | LiteLLM Gateway UI 设计规范：视觉基础、Figma Variables / Components、目标页面 IA、安全治理交互与前端 Token 映射 |
+
 ## 四、工具链使用方法
 
 ```powershell
