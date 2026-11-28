@@ -6,7 +6,7 @@
 - Figma 文件：[LiteLLM Gateway · UI Design System](https://www.figma.com/design/ywnGYS3TWGiFuSkjPpY9On)
 - 适用范围：管理控制台的视觉、组件、布局、交互和前端 Design Token 映射
 
-> 本文件定义目标 UI 设计体系，不替代源码逆向事实，也不自动声明设计中的业务能力已经在后端实现。现有业务事实以 \`docs/meta-model/\`、\`docs/ontology/yaml/mu-ui-model.yaml\` 和源码为准。
+> 本文件定义目标 UI 设计体系，不替代源码逆向事实，也不自动声明设计中的业务能力已经在后端实现。现有业务事实以 `docs/meta-model/`、`docs/ontology/yaml/mu-ui-model.yaml` 和源码为准。
 
 ## 1. 已确认的设计决策
 
@@ -33,10 +33,10 @@
 
 以下内容来自仓库现有逆向文档与源码索引，是当前实现事实：
 
-- 当前被逆向系统为 \`SYS-qvsu-openapi\`，是单体 Spring Boot 应用；管理界面采用 Thymeleaf 服务端渲染，并使用 jQuery、Bootstrap 3 和 bootstrap-table。
-- 管理端会话认证走 Apache Shiro；\`/admin/open/**\` 属于管理端，\`/open/**\` 是第三方调用入口，网关运行期通过 \`appKey\` 与 HmacSHA256 签名校验。
+- 当前被逆向系统为 `SYS-qvsu-openapi`，是单体 Spring Boot 应用；管理界面采用 Thymeleaf 服务端渲染，并使用 jQuery、Bootstrap 3 和 bootstrap-table。
+- 管理端会话认证走 Apache Shiro；`/admin/open/**` 属于管理端，`/open/**` 是第三方调用入口，网关运行期通过 `appKey` 与 HmacSHA256 签名校验。
 - 当前 OpenAPI 域已建模的能力包括第三方应用管理、开放接口管理、应用与接口授权、调用日志、接口文档，以及网关鉴权和代理转发。
-- 当前调用日志模型包含 \`trace_id\`、应用标识、请求路径与方法、请求/响应报文、耗时、状态和客户端 IP，并有统计与 CSV 导出能力。
+- 当前调用日志模型包含 `trace_id`、应用标识、请求路径与方法、请求/响应报文、耗时、状态和客户端 IP，并有统计与 CSV 导出能力。
 - 当前已核验的网关鉴权能力**没有限流实现**；缓存容量清理阈值不等于流量限流。
 - 当前系统管理域包含用户、角色、菜单、部门、岗位等平台主数据。
 
@@ -52,7 +52,7 @@
 | 多租户治理 | 当前已核验用户/角色/部门权限模型，不等同于租户隔离模型 | 作为目标扩展设计；租户边界、数据隔离和授权必须由后端落实 |
 | 限流与配额 | 当前已核验网关没有限流实现 | UI 可预留策略表达，但不得展示“已生效”或“限流中”等虚假运行状态 |
 
-**重要约束**：不得为迎合新视觉稿而改写 \`mu-ui-model.yaml\` 中的逆向事实。只有当菜单、路由、权限、行为和数据契约在代码中真实落地后，才同步更新 MU UI 模型及相关元模型。
+**重要约束**：不得为迎合新视觉稿而改写 `mu-ui-model.yaml` 中的逆向事实。只有当菜单、路由、权限、行为和数据契约在代码中真实落地后，才同步更新 MU UI 模型及相关元模型。
 
 ## 3. Figma 文件结构与交付状态
 
@@ -60,23 +60,23 @@ Figma 文件采用当前 Starter 计划可用的三页结构：
 
 | 页面 | 内容 | 状态 |
 |---|---|---|
-| \`00 Overview\` | 设计目标、核心原则、六个目标工作区 | 已创建 |
-| \`01 Foundations\` | 色彩、语义色、字体、间距、圆角 | 已创建 |
-| \`02 Components & Console\` | 组件库、图标、治理模式；预留业务原型区域 | 组件与模式已创建；六个业务屏幕尚未创建 |
+| `00 Overview` | 设计目标、核心原则、六个目标工作区 | 已创建 |
+| `01 Foundations` | 色彩、语义色、字体、间距、圆角 | 已创建 |
+| `02 Components & Console` | 组件库、图标、治理模式；预留业务原型区域 | 组件与模式已创建；六个业务屏幕尚未创建 |
 
 当前 Figma 已创建的基础资产：
 
-- Variable collections：\`Primitives\`（45 色值）、\`Color\`（31 个语义色）、\`Spacing\`（11 个间距）、\`Shape\`（8 个圆角）、\`Typography\`（3 个字体族）。
-- Text styles：8 个，包括 \`Display/Hero\`、\`Heading/H1\`、\`Heading/H2\`、\`Heading/H3\`、\`Body/Default\`、\`Body/Small\`、\`Label/Medium\`、\`Data/Mono\`。
-- Effect styles：\`Shadow/Panel\`、\`Shadow/Overlay\`。
-- Components：\`Button\`、\`StatusBadge\`、\`NavigationItem\`、\`TextField\`、\`MetricCard\`、\`ModelTag\`。
-- Icon components：\`Icon/Overview\`、\`Icon/Models\`、\`Icon/Keys\`、\`Icon/Routing\`、\`Icon/Activity\`、\`Icon/Tenants\`、\`Icon/Settings\`、\`Icon/Search\`。
+- Variable collections：`Primitives`（45 色值）、`Color`（31 个语义色）、`Spacing`（11 个间距）、`Shape`（8 个圆角）、`Typography`（3 个字体族）。
+- Text styles：8 个，包括 `Display/Hero`、`Heading/H1`、`Heading/H2`、`Heading/H3`、`Body/Default`、`Body/Small`、`Label/Medium`、`Data/Mono`。
+- Effect styles：`Shadow/Panel`、`Shadow/Overlay`。
+- Components：`Button`、`StatusBadge`、`NavigationItem`、`TextField`、`MetricCard`、`ModelTag`。
+- Icon components：`Icon/Overview`、`Icon/Models`、`Icon/Keys`、`Icon/Routing`、`Icon/Activity`、`Icon/Tenants`、`Icon/Settings`、`Icon/Search`。
 
 ### 3.1 计划限制说明
 
 当前 Figma Starter 计划限制文件最多 3 个页面，并限制本次会话可使用的 Figma MCP 工具调用量。为保留完整交付范围，组件和治理模式已合并到第三页，六个核心业务屏幕及最终截图校验暂未完成。
 
-当前 Figma 的 \`Color\` collection 实际只包含 \`Light\` mode。虽然语义命名已为暗色主题预留，但**Dark mode 尚未在 Figma 中创建或验证**；需要具备多 mode 能力的 Figma 计划后再补齐。不得将其描述为已交付的双主题系统。
+当前 Figma 的 `Color` collection 实际只包含 `Light` mode。虽然语义命名已为暗色主题预留，但**Dark mode 尚未在 Figma 中创建或验证**；需要具备多 mode 能力的 Figma 计划后再补齐。不得将其描述为已交付的双主题系统。
 
 ## 4. Foundations：视觉基础
 
@@ -84,18 +84,18 @@ Figma 文件采用当前 Starter 计划可用的三页结构：
 
 | 语义 | Light 值 | 用途 |
 |---|---|---|
-| Brand / Primary | \`#2563EB\` | 主操作、选中态、关键链接 |
-| Brand / Hover | \`#1D4ED8\` | 主操作悬停 |
-| Canvas | \`#F8FAFC\` | 应用工作区背景 |
-| Surface | \`#FFFFFF\` | 卡片、表格、弹层表面 |
-| Text / Primary | \`#0F172A\` | 标题与主要内容 |
-| Text / Secondary | \`#475569\` | 次级说明 |
-| Text / Tertiary | \`#64748B\` | 辅助信息 |
-| Border / Default | \`#E2E8F0\` | 默认边框和分隔线 |
-| Success | \`#16A34A\` | 成功、健康 |
-| Warning | \`#D97706\` | 警告、临界 |
-| Error | \`#DC2626\` | 失败、危险 |
-| Violet | \`#7C3AED\` | 辅助图表序列或模型类别 |
+| Brand / Primary | `#2563EB` | 主操作、选中态、关键链接 |
+| Brand / Hover | `#1D4ED8` | 主操作悬停 |
+| Canvas | `#F8FAFC` | 应用工作区背景 |
+| Surface | `#FFFFFF` | 卡片、表格、弹层表面 |
+| Text / Primary | `#0F172A` | 标题与主要内容 |
+| Text / Secondary | `#475569` | 次级说明 |
+| Text / Tertiary | `#64748B` | 辅助信息 |
+| Border / Default | `#E2E8F0` | 默认边框和分隔线 |
+| Success | `#16A34A` | 成功、健康 |
+| Warning | `#D97706` | 警告、临界 |
+| Error | `#DC2626` | 失败、危险 |
+| Violet | `#7C3AED` | 辅助图表序列或模型类别 |
 
 颜色使用规则：
 
@@ -129,7 +129,7 @@ Figma 文件采用当前 Starter 计划可用的三页结构：
 
 间距采用 4px 基础单位：
 
-\`0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 px\`
+`0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 px`
 
 圆角：
 
@@ -148,8 +148,8 @@ Figma 文件采用当前 Starter 计划可用的三页结构：
 
 ### 4.4 阴影
 
-- \`Shadow/Panel\`：轻量阴影，用于卡片和浮层边界。
-- \`Shadow/Overlay\`：较强阴影，用于 Dialog、Drawer、Popover。
+- `Shadow/Panel`：轻量阴影，用于卡片和浮层边界。
+- `Shadow/Overlay`：较强阴影，用于 Dialog、Drawer、Popover。
 - 页面层级优先通过背景、边框和留白建立，不依赖重阴影。
 
 ## 5. Layout：应用壳与页面网格
@@ -168,9 +168,9 @@ Figma 文件采用当前 Starter 计划可用的三页结构：
 
 响应式建议（目标规范，尚未绑定当前实现）：
 
-- \`>=1280px\`：完整侧栏、完整 KPI 网格和多列布局。
-- \`768–1279px\`：侧栏可折叠；指标卡改为 2 列；复杂筛选允许换行。
-- \`<768px\`：导航改为抽屉；表格采用明确的横向滚动或卡片摘要，不强行压缩关键字段。
+- `>=1280px`：完整侧栏、完整 KPI 网格和多列布局。
+- `768–1279px`：侧栏可折叠；指标卡改为 2 列；复杂筛选允许换行。
+- `<768px`：导航改为抽屉；表格采用明确的横向滚动或卡片摘要，不强行压缩关键字段。
 
 ## 6. Components：组件规范
 
@@ -178,12 +178,12 @@ Figma 文件采用当前 Starter 计划可用的三页结构：
 
 | Component | Properties / Variants | 约束 |
 |---|---|---|
-| Button | \`Size=Small/Medium/Large\` × \`Variant=Primary/Secondary/Ghost\`，共 9 个变体 | 主页面只保留一个 Primary 主操作；危险操作需独立危险语义 |
-| StatusBadge | \`Status=Success/Warning/Error/Info/Neutral\`，共 5 个变体 | 标签文字必须与状态语义一致 |
-| NavigationItem | \`State=Default/Active\`，共 2 个变体 | Active 表示当前路由，不表示权限 |
-| TextField | \`Label\`、\`Placeholder\` 文本属性 | 标签与占位符不能互相替代 |
-| MetricCard | \`Title\`、\`Value\`、\`Delta\` 文本属性 | 数值和变化周期必须有明确口径 |
-| ModelTag | \`Model\` 文本属性 | 用于模型标识，不表达健康状态 |
+| Button | `Size=Small/Medium/Large` × `Variant=Primary/Secondary/Ghost`，共 9 个变体 | 主页面只保留一个 Primary 主操作；危险操作需独立危险语义 |
+| StatusBadge | `Status=Success/Warning/Error/Info/Neutral`，共 5 个变体 | 标签文字必须与状态语义一致 |
+| NavigationItem | `State=Default/Active`，共 2 个变体 | Active 表示当前路由，不表示权限 |
+| TextField | `Label`、`Placeholder` 文本属性 | 标签与占位符不能互相替代 |
+| MetricCard | `Title`、`Value`、`Delta` 文本属性 | 数值和变化周期必须有明确口径 |
+| ModelTag | `Model` 文本属性 | 用于模型标识，不表达健康状态 |
 
 ### 6.2 组件状态要求
 
@@ -237,7 +237,7 @@ Figma 文件采用当前 Starter 计划可用的三页结构：
 
 当前后端已核验字段与目标扩展字段必须分开：
 
-- 当前基线字段：\`trace_id\`、应用标识、请求路径、请求方法、请求/响应报文、耗时、状态、客户端 IP。
+- 当前基线字段：`trace_id`、应用标识、请求路径、请求方法、请求/响应报文、耗时、状态、客户端 IP。
 - 目标扩展字段：Provider、Model、Prompt Tokens、Completion Tokens、Total Tokens、费用、Route Rule、Tenant ID。
 - 目标扩展字段在数据库/API 尚未提供前，必须隐藏或明确标注“未接入”，不能用静态示例数据伪装为真实监控。
 
@@ -252,26 +252,26 @@ Figma 文件采用当前 Starter 计划可用的三页结构：
 
 ## 9. Figma ↔ Frontend Token 映射
 
-Figma Variable 使用小写 slash hierarchy；Web CSS 使用 \`--lg-\` 前缀的 kebab-case。
+Figma Variable 使用小写 slash hierarchy；Web CSS 使用 `--lg-` 前缀的 kebab-case。
 
 | Figma Variable | CSS Custom Property |
 |---|---|
-| \`bg/canvas\` | \`--lg-color-bg-canvas\` |
-| \`bg/surface\` | \`--lg-color-bg-surface\` |
-| \`text/primary\` | \`--lg-color-text-primary\` |
-| \`text/secondary\` | \`--lg-color-text-secondary\` |
-| \`border/default\` | \`--lg-color-border-default\` |
-| \`action/primary\` | \`--lg-color-action-primary\` |
-| \`action/primary-hover\` | \`--lg-color-action-primary-hover\` |
-| \`status/success-bg\` | \`--lg-color-status-success-bg\` |
-| \`spacing/4\` | \`--lg-spacing-4\` |
-| \`radius/md\` | \`--lg-radius-md\` |
-| \`family/ui\` | \`--lg-font-family-ui\` |
-| \`family/mono\` | \`--lg-font-family-mono\` |
+| `bg/canvas` | `--lg-color-bg-canvas` |
+| `bg/surface` | `--lg-color-bg-surface` |
+| `text/primary` | `--lg-color-text-primary` |
+| `text/secondary` | `--lg-color-text-secondary` |
+| `border/default` | `--lg-color-border-default` |
+| `action/primary` | `--lg-color-action-primary` |
+| `action/primary-hover` | `--lg-color-action-primary-hover` |
+| `status/success-bg` | `--lg-color-status-success-bg` |
+| `spacing/4` | `--lg-spacing-4` |
+| `radius/md` | `--lg-radius-md` |
+| `family/ui` | `--lg-font-family-ui` |
+| `family/mono` | `--lg-font-family-mono` |
 
 CSS 起始映射（供后续前端实现使用；不是已提交的运行时代码）：
 
-\`\`\`css
+```css
 :root {
   --lg-color-bg-canvas: #f8fafc;
   --lg-color-bg-surface: #ffffff;
@@ -302,7 +302,7 @@ CSS 起始映射（供后续前端实现使用；不是已提交的运行时代�
   --lg-font-family-latin: Inter, system-ui, sans-serif;
   --lg-font-family-mono: "JetBrains Mono", ui-monospace, monospace;
 }
-\`\`\`
+```
 
 ### 9.1 当前前端落地约束
 
@@ -310,19 +310,19 @@ CSS 起始映射（供后续前端实现使用；不是已提交的运行时代�
 
 建议增量落地：
 
-1. 在现有静态资源 CSS 体系中新增 Gateway Token 样式文件（建议路径：\`open-api/qvsu-openapi/src/main/resources/static/ruoyi/css/litellm-gateway-tokens.css\`）。
-2. 在现有 \`ry-ui.css\` / \`style.css\` 加载之后引入 Token CSS，避免覆盖顺序不可控。
+1. 在现有静态资源 CSS 体系中新增 Gateway Token 样式文件（建议路径：`open-api/qvsu-openapi/src/main/resources/static/ruoyi/css/litellm-gateway-tokens.css`）。
+2. 在现有 `ry-ui.css` / `style.css` 加载之后引入 Token CSS，避免覆盖顺序不可控。
 3. 先统一颜色、字体、间距、圆角和 Focus 样式，再逐个迁移 Button、Input、Badge、Metric Card 和 Table。
 4. bootstrap-table 的表头、行高、空状态、分页和操作列应通过统一覆盖样式治理。
 5. 页面迁移时保留现有 URL、HTTP 方法、权限码、菜单 ID 和服务端行为；任何契约变化必须单独评审。
 
 ## 10. 命名与交付约定
 
-- Figma Pages：数字前缀 + Pascal/Title Case，例如 \`01 Foundations\`。
-- Variables：小写 slash hierarchy，例如 \`color/bg/canvas\`、\`spacing/4\`。
-- Components：PascalCase，例如 \`Button\`、\`StatusBadge\`。
-- Variants：\`Property=Value\`，例如 \`Size=Medium, Variant=Primary\`。
-- CSS variables：\`--lg-{category}-{role}\`。
+- Figma Pages：数字前缀 + Pascal/Title Case，例如 `01 Foundations`。
+- Variables：小写 slash hierarchy，例如 `color/bg/canvas`、`spacing/4`。
+- Components：PascalCase，例如 `Button`、`StatusBadge`。
+- Variants：`Property=Value`，例如 `Size=Medium, Variant=Primary`。
+- CSS variables：`--lg-{category}-{role}`。
 - 中文文案优先；API 字段、HTTP 方法、模型名、Trace ID、稳定 ID 和代码路径保持原文。
 
 ## 11. 验收清单
